@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Promo Video</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        video{
+            border: 2px solid black;
+        }
+
+        #message{
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+
+        // Variable to track form completion
+        let formSubmitted = false;
+
+        // oncanplay event
+        function videoReady() {
+            document.getElementById("message").innerHTML =
+                "Video ready to play";
+        }
+
+        // Submit function
+        function submitForm() {
+            formSubmitted = true;
+            alert("Form Submitted Successfully");
+        }
+
+
+    </script>
+</head>
+
+<body>
+
+    <h2>Event Promo Video</h2>
+
+    <!-- Video Element -->
+    <video width="500" controls
+           oncanplay="videoReady()">
+
+        <source src="images/11218535-hd_1920_1080_30fps.mp4"
+                type="video/mp4">
+
+        Your browser does not support video.
+    </video>
+
+    <p id="message"></p>
+
+    <br><br>
+
+    <!-- Simple Form -->
+    <label>Your Feedback:</label><br>
+
+    <textarea rows="5" cols="40"></textarea>
+
+    <br><br>
+
+    <button onclick="submitForm()">
+        Submit
+    </button>
+
+</body>
+</html>
