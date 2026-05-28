@@ -1,1 +1,2 @@
 target="_blank"-means open the document in new browser
+<span> is an inline element used to style or modify a small portion of text without affecting the whole line.
