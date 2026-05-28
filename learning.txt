@@ -1,2 +1,19 @@
 target="_blank"-means open the document in new browser
 <span> is an inline element used to style or modify a small portion of text without affecting the whole line.
+1. localStorage
+
+localStorage stores data permanently until it is manually removed.
+
+Features
+Data remains after:
+page refresh
+browser restart
+computer restart
+Storage limit: about 5–10 MB
+sessionStorage stores data temporarily for one browser tab/session.
+
+Features
+Data removed when:
+tab closed
+browser closed
+Data survives page refresh

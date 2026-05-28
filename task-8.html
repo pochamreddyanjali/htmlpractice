@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Preferences</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        select, button{
+            padding: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Choose Your Preferred Event</h2>
+
+    <!-- Dropdown -->
+    <select id="eventType" onchange="savePreference()">
+
+        <option value="">--Select Event--</option>
+
+        <option value="Music">Music</option>
+
+        <option value="Workshop">Workshop</option>
+
+        <option value="Sports">Sports</option>
+
+    </select>
+
+    <br><br>
+
+    <!-- Clear Button -->
+    <button onclick="clearPreferences()">
+        Clear Preferences
+    </button>
+
+    <script>
+
+        // Load saved preference on page load
+        window.onload = function () {
+
+            let savedEvent =
+                localStorage.getItem("preferredEvent");
+
+            if(savedEvent){
+
+                document.getElementById("eventType").value =
+                    savedEvent;
+            }
+        };
+
+        // Save preference
+        function savePreference(){
+
+            let selectedEvent =
+                document.getElementById("eventType").value;
+
+            // Save in localStorage
+            localStorage.setItem(
+                "preferredEvent",
+                selectedEvent
+            );
+
+            // Example sessionStorage
+            sessionStorage.setItem(
+                "currentSessionEvent",
+                selectedEvent
+            );
+
+            alert("Preference Saved");
+        }
+
+        // Clear both storages
+        function clearPreferences(){
+
+            localStorage.clear();
+
+            sessionStorage.clear();
+
+            alert("Preferences Cleared");
+
+            // Reset dropdown
+            document.getElementById("eventType").value = "";
+        }
+
+    </script>
+
+</body>
+</html>
