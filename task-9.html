@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Events Locator</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        button{
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        #output{
+            margin-top: 20px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Find Nearby Events</h2>
+
+    <!-- Button -->
+    <button onclick="findLocation()">
+        Find Nearby Events
+    </button>
+
+    <!-- Output -->
+    <div id="output"></div>
+
+    <script>
+
+        function findLocation(){
+
+            // Check browser support
+            if(navigator.geolocation){
+
+                // Options
+                let options = {
+                    enableHighAccuracy: true,
+                    timeout: 5000,
+                    maximumAge: 0
+                };
+
+                navigator.geolocation.getCurrentPosition(
+                    showPosition,
+                    showError,
+                    options
+                );
+
+            }
+            else{
+
+                document.getElementById("output").innerHTML =
+                    "Geolocation is not supported by this browser.";
+            }
+        }
+
+        // Success function
+        function showPosition(position){
+
+            let latitude = position.coords.latitude;
+
+            let longitude = position.coords.longitude;
+
+            document.getElementById("output").innerHTML =
+                "Latitude: " + latitude +
+                "<br>Longitude: " + longitude;
+        }
+
+        // Error handling
+        function showError(error){
+
+            let message = "";
+
+            switch(error.code){
+
+                case error.PERMISSION_DENIED:
+                    message =
+                        "User denied location permission.";
+                    break;
+
+                case error.POSITION_UNAVAILABLE:
+                    message =
+                        "Location information unavailable.";
+                    break;
+
+                case error.TIMEOUT:
+                    message =
+                        "Location request timed out.";
+                    break;
+
+                case error.UNKNOWN_ERROR:
+                    message =
+                        "Unknown error occurred.";
+                    break;
+            }
+
+            document.getElementById("output").innerHTML =
+                message;
+        }
+
+    </script>
+
+</body>
+</html>
